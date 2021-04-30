@@ -7,6 +7,10 @@ ifeq ($(KERNEL_DEFCONFIG),)
      KERNEL_DEFCONFIG := vendor/$(TARGET_PRODUCT)_defconfig
 endif
 
+ifeq ($(TARGET_BUILD_MMITEST),true)
+     KERNEL_DEFCONFIG := vendor/$(TARGET_PRODUCT)-mini_defconfig
+endif
+
 TARGET_KERNEL := msm-$(TARGET_KERNEL_VERSION)
 ifeq ($(TARGET_KERNEL_SOURCE),)
      TARGET_KERNEL_SOURCE := kernel/$(TARGET_KERNEL)
