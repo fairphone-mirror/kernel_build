@@ -224,13 +224,13 @@ copy_all_to_prebuilt()
 	#copy dtbo images to prebuilt
 	echo "============="
 	echo "Copying target dtb/dtbo files to prebuilt"
-	if [ ! -e ${PREBUILT_OUT}/${IMAGE_FILE_PATH}/dts/vendor/qcom ]; then
-		mkdir -p ${PREBUILT_OUT}/${IMAGE_FILE_PATH}/dts/vendor/qcom
+	if [ ! -e ${PREBUILT_OUT}/${IMAGE_FILE_PATH}/dts/vendor/${TARGET_PRODUCT} ]; then
+		mkdir -p ${PREBUILT_OUT}/${IMAGE_FILE_PATH}/dts/vendor/${TARGET_PRODUCT}
 	fi
-	cp -p -r ${OUT_DIR}/${IMAGE_FILE_PATH}/dts/vendor/qcom/*.dtb ${PREBUILT_OUT}/${IMAGE_FILE_PATH}/dts/vendor/qcom/
+	cp -p -r ${OUT_DIR}/${IMAGE_FILE_PATH}/dts/vendor/${TARGET_PRODUCT}/*.dtb ${PREBUILT_OUT}/${IMAGE_FILE_PATH}/dts/vendor/${TARGET_PRODUCT}/
 
-	if [ -f ${OUT_DIR}/${IMAGE_FILE_PATH}/dts/vendor/qcom/*.dtbo ]; then
-		cp -p -r ${OUT_DIR}/${IMAGE_FILE_PATH}/dts/vendor/qcom/*.dtbo ${PREBUILT_OUT}/${IMAGE_FILE_PATH}/dts/vendor/qcom/
+	if [ -f ${OUT_DIR}/${IMAGE_FILE_PATH}/dts/vendor/${TARGET_PRODUCT}/*.dtbo ]; then
+		cp -p -r ${OUT_DIR}/${IMAGE_FILE_PATH}/dts/vendor/${TARGET_PRODUCT}/*.dtbo ${PREBUILT_OUT}/${IMAGE_FILE_PATH}/dts/vendor/${TARGET_PRODUCT}/
 	fi
 
 	#copy arch generated headers
@@ -297,11 +297,11 @@ copy_from_prebuilt()
 	#copy dtbo images from prebuilt
 	echo "============="
 	echo "Copying dtb/dtbo files from prebuilt"
-	if [ ! -e ${OUT_DIR}/${IMAGE_FILE_PATH}/dts/vendor/qcom ]; then
-		mkdir -p ${OUT_DIR}/${IMAGE_FILE_PATH}/dts/vendor/qcom
+	if [ ! -e ${OUT_DIR}/${IMAGE_FILE_PATH}/dts/vendor/${TARGET_PRODUCT} ]; then
+		mkdir -p ${OUT_DIR}/${IMAGE_FILE_PATH}/dts/vendor/${TARGET_PRODUCT}
 	fi
-	cp -p -r ${PREBUILT_OUT}/${IMAGE_FILE_PATH}/dts/vendor/qcom/*.dtb ${OUT_DIR}/${IMAGE_FILE_PATH}/dts/vendor/qcom/
-	cp -p -r ${PREBUILT_OUT}/${IMAGE_FILE_PATH}/dts/vendor/qcom/*.dtbo ${OUT_DIR}/${IMAGE_FILE_PATH}/dts/vendor/qcom/
+	cp -p -r ${PREBUILT_OUT}/${IMAGE_FILE_PATH}/dts/vendor/${TARGET_PRODUCT}/*.dtb ${OUT_DIR}/${IMAGE_FILE_PATH}/dts/vendor/${TARGET_PRODUCT}/
+	cp -p -r ${PREBUILT_OUT}/${IMAGE_FILE_PATH}/dts/vendor/${TARGET_PRODUCT}/*.dtbo ${OUT_DIR}/${IMAGE_FILE_PATH}/dts/vendor/${TARGET_PRODUCT}/
 
 	#copy arch generated headers, and kernel generated headers
 	echo "============"
