@@ -26,6 +26,13 @@ TARGET_KERNEL_MAKE_ENV += HOSTLD=$(SOURCE_ROOT)/prebuilts/gcc/linux-x86/host/x86
 TARGET_KERNEL_MAKE_CFLAGS = "-I$(SOURCE_ROOT)/$(TARGET_KERNEL_SOURCE)/include/uapi -I/usr/include -I/usr/include/x86_64-linux-gnu -I$(SOURCE_ROOT)/$(TARGET_KERNEL_SOURCE)/include -L/usr/lib -L/usr/lib/x86_64-linux-gnu -fuse-ld=lld"
 TARGET_KERNEL_MAKE_LDFLAGS = "-L/usr/lib -L/usr/lib/x86_64-linux-gnu -fuse-ld=lld"
 
+#+ FP5-281. Disable ramdump on mini releases. liquan.zhou.t2m. 20230213.
+ifeq ($(T2M_DISABLE_RAMDUMP), true)
+$(warning "T2M_DISABLE_RAMDUMP is " $(T2M_DISABLE_RAMDUMP))
+TARGET_KERNEL_MAKE_ENV += T2M_DISABLE_RAMDUMP=$(T2M_DISABLE_RAMDUMP)
+endif
+#- FP5-281. Disable ramdump on mini releases. liquan.zhou.t2m. 20230213.
+
 BUILD_CONFIG := $(TARGET_KERNEL_SOURCE)/build.config.common
 CLANG_VERSION := $(shell IFS="/"; while read LINE; do if [[ $$LINE == *"CLANG_PREBUILT_BIN"* ]]; then read -ra CLANG <<< "$$LINE"; for VERSION in "$${CLANG[@]}"; do if [[ $$VERSION == *"clang-"* ]]; then echo "$$VERSION"; fi; done; fi; done < $(BUILD_CONFIG))
 KERNEL_LLVM_BIN := $(lastword $(sort $(wildcard $(SOURCE_ROOT)/$(LLVM_PREBUILTS_BASE)/$(BUILD_OS)-x86/clang-4*)))/bin/clang
