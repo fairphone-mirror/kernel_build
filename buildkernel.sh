@@ -49,6 +49,11 @@ System.map
 PRIMARY_KERN_BINS=${KERNEL_PREBUILT_DIR}/primary_kernel
 SECONDARY_KERN_BINS=${KERNEL_PREBUILT_DIR}/secondary_kernel
 
+target_includes_without_device_kernel()
+{
+	echo -n "${TARGET_INCLUDES}" | tr ' ' '\n' | grep -vF 'kernel/msm-4.19/include/uapi' | tr '\n' ' '
+}
+
 debugfs_disable()
 {
 	if [ ${TARGET_BUILD_VARIANT} == "user" ]; then
@@ -56,7 +61,7 @@ debugfs_disable()
 		(cd ${KERNEL_DIR} && \
 		ARCH=${ARCH} CROSS_COMPILE=${CROSS_COMPILE} \
 		./scripts/kconfig/merge_config.sh ./arch/${ARCH}/configs/$DEFCONFIG ./arch/$ARCH/configs/vendor/debugfs.config
-		${MAKE_PATH}make ${MAKE_ARGS} HOSTCFLAGS="${TARGET_INCLUDES}" HOSTLDFLAGS="${TARGET_LINCLUDES}" ARCH=${ARCH} CROSS_COMPILE=${CROSS_COMPILE} savedefconfig
+		${MAKE_PATH}make ${MAKE_ARGS} HOSTCFLAGS="$(target_includes_without_device_kernel)" HOSTLDFLAGS="${TARGET_LINCLUDES}" ARCH=${ARCH} CROSS_COMPILE=${CROSS_COMPILE} savedefconfig
 		mv defconfig ./arch/${ARCH}/configs/$DEFCONFIG
 		${MAKE_PATH}make mrproper)
 	else
@@ -76,7 +81,7 @@ make_defconfig()
 		echo "Building defconfig"
 		set -x
 		(cd ${KERNEL_DIR} && \
-		${MAKE_PATH}make O=${OUT_DIR} ${MAKE_ARGS} HOSTCFLAGS="${TARGET_INCLUDES}" HOSTLDFLAGS="${TARGET_LINCLUDES}" ARCH=${ARCH} CROSS_COMPILE=${CROSS_COMPILE} ${DEFCONFIG})
+		${MAKE_PATH}make O=${OUT_DIR} ${MAKE_ARGS} HOSTCFLAGS="$(target_includes_without_device_kernel)" HOSTLDFLAGS="${TARGET_LINCLUDES}" ARCH=${ARCH} CROSS_COMPILE=${CROSS_COMPILE} ${DEFCONFIG})
 		set +x
 	fi
 }
@@ -88,7 +93,7 @@ headers_install()
 	echo "Installing kernel headers"
 	set -x
 	(cd ${OUT_DIR} && \
-	${MAKE_PATH}make HOSTCFLAGS="${TARGET_INCLUDES}" HOSTLDFLAGS="${TARGET_LINCLUDES}" ARCH=${ARCH} CROSS_COMPILE=${CROSS_COMPILE} O=${OUT_DIR} ${CC_ARG} ${MAKE_ARGS} headers_install)
+	${MAKE_PATH}make HOSTCFLAGS="$(target_includes_without_device_kernel)" HOSTLDFLAGS="${TARGET_LINCLUDES}" ARCH=${ARCH} CROSS_COMPILE=${CROSS_COMPILE} O=${OUT_DIR} ${CC_ARG} ${MAKE_ARGS} headers_install)
 	set +x
 }
 
@@ -99,7 +104,7 @@ build_kernel()
 	echo "Building kernel"
 	set -x
 	(cd ${OUT_DIR} && \
-	${MAKE_PATH}make ARCH=${ARCH} CROSS_COMPILE=${CROSS_COMPILE} HOSTCFLAGS="${TARGET_INCLUDES}" HOSTLDFLAGS="${TARGET_LINCLUDES}" O=${OUT_DIR} ${CC_ARG} ${MAKE_ARGS} -j$(nproc))
+	${MAKE_PATH}make ARCH=${ARCH} CROSS_COMPILE=${CROSS_COMPILE} HOSTCFLAGS="$(target_includes_without_device_kernel)" HOSTLDFLAGS="${TARGET_LINCLUDES}" O=${OUT_DIR} ${CC_ARG} ${MAKE_ARGS} -j$(nproc))
 	set +x
 }
 
